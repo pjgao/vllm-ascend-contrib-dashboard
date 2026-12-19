@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>vllm-ascend · 团队贡献看板</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./assets/app.css">
+  <script defer src="./assets/vendor/echarts.min.js"></script>
+  <script defer src="./assets/charts.js"></script>
+  <script defer src="./assets/app.js"></script>
+</head>
+<body>
+  <aside>
+    <div class="brand"><b aria-hidden="true">∿</b><span>vllm-ascend<small>团队贡献看板</small></span></div>
+    <nav aria-label="主导航"></nav>
+    <div class="sidefoot">数据来源<br><strong id="repository"></strong></div>
+  </aside>
+  <div class="page">
+    <header>
+      <label>时间范围 <select id="range"></select></label>
+      <label class="range-date" hidden>起 <input type="date" id="from"></label>
+      <label class="range-date" hidden>止 <input type="date" id="to"></label>
+      <label>中心组 <select id="group"></select></label>
+      <label class="search"><input id="query" type="search" placeholder="搜索姓名或 GitHub" aria-label="搜索成员"></label>
+      <small id="stamp"></small>
+    </header>
+    <div class="workspace">
+      <div id="quality"></div>
+      <main id="main" aria-live="polite">正在读取本地数据…</main>
+    </div>
+  </div>
+</body>
+</html>

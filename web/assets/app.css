@@ -1,0 +1,385 @@
+:root {
+  color-scheme:light dark;
+  --bg:#f5f7fa;
+  --card:#fff;
+  --ink:#1e2b40;
+  --muted:#58687a;
+  --line:#dce3e9;
+  --primary:#385957;
+  --track:#e8edf0;
+  --heat:#358980;
+  --alert:#fff3df;
+  --warn:#814b12;
+  --side:#182f34;
+  --link:#285f88;
+}
+@media(prefers-color-scheme:dark) {
+  :root {
+    --bg:#152126;
+    --card:#202e35;
+    --ink:#e0e9ec;
+    --muted:#b0bec6;
+    --line:#40515a;
+    --primary:#99c9bb;
+    --track:#394a50;
+    --heat:#72c0b0;
+    --alert:#392e20;
+    --warn:#efc38b;
+    --side:#102326;
+    --link:#96c6ea;
+  }
+}
+* {
+  box-sizing:border-box;
+}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:16px/1.55 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+}
+aside {
+  background:var(--side);
+  color:#eff9f6;
+  position:fixed;
+  inset:0 auto 0 0;
+  width:211px;
+  padding:30px 16px;
+  display:flex;
+  flex-direction:column;
+}
+.brand {
+  display:flex;
+  gap:12px;
+  align-items:center;
+  padding:0 8px 34px;
+  font-size:20px;
+  font-weight:700;
+}
+.brand b {
+  width:38px;
+  height:38px;
+  line-height:35px;
+  text-align:center;
+  background:#a9d8bb;
+  border-radius:10px;
+  color:#153f39;
+  font-size:32px;
+}
+.brand small {
+  display:block;
+  color:#bbd2cf;
+  font-size:13px;
+  letter-spacing:.12em;
+}
+.sidefoot {
+  margin-top:auto;
+  padding:18px 8px 0;
+  border-top:1px solid #40585b;
+  color:#a9c0bf;
+  font-size:13px;
+}
+.sidefoot strong {
+  color:#e0e9e8;
+  font-weight:500;
+}
+nav a {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  color:#cfdddc;
+  padding:11px 15px;
+  margin:4px 0;
+  border-radius:7px;
+  text-decoration:none;
+}
+nav a.active,nav a:hover {
+  background:#315357;
+  color:#fff;
+}
+nav i {
+  font-style:normal;
+  width:18px;
+  text-align:center;
+}
+.page {
+  margin-left:211px;
+}
+header {
+  display:flex;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+  padding:13px 3vw;
+  border-bottom:1px solid var(--line);
+  background:var(--card);
+}
+header label,small,.muted,summary {
+  color:var(--muted);
+  font-size:14px;
+}
+select,input,button,textarea {
+  font:inherit;
+  color:var(--ink);
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:6px 9px;
+}
+button,select,summary {
+  cursor:pointer;
+}
+button:hover,a:hover {
+  text-decoration:underline;
+}
+input[type=search] {
+  width:min(195px,100%);
+}
+#stamp {
+  margin-left:auto;
+  font-size:12px;
+}
+.workspace {
+  max-width:1580px;
+  margin:auto;
+  padding:20px 3vw 50px;
+}
+.notice {
+  border-radius:6px;
+  padding:10px 15px;
+  color:var(--primary);
+  background:var(--track);
+  font-size:14px;
+}
+.warning {
+  background:var(--alert);
+  color:var(--warn);
+}
+.notice a {
+  float:right;
+  color:inherit;
+}
+.headline {
+  margin:25px 0 18px;
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+}
+h1,h2,h3,p {
+  margin:0;
+}
+h1 {
+  font-size:clamp(25px,3vw,35px);
+  letter-spacing:-.04em;
+}
+h2 {
+  font-size:18px;
+  margin-bottom:12px;
+}
+h3 {
+  font-size:16px;
+}
+a {
+  color:var(--link);
+}
+.cards,.grid {
+  display:grid;
+  gap:14px;
+}
+.cards {
+  grid-template-columns:repeat(auto-fit,minmax(125px,1fr));
+  margin-bottom:14px;
+}
+.grid {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+.panel,.kpi {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:18px;
+  min-width:0;
+}
+.panel {
+  margin:0 0 14px;
+}
+.grid .panel {
+  margin:0;
+}
+.grid {
+  margin-bottom:14px;
+}
+.kpi span {
+  display:block;
+  color:var(--muted);
+  font-size:14px;
+}
+.kpi strong {
+  display:block;
+  font-size:clamp(24px,2.2vw,34px);
+  font-variant-numeric:tabular-nums;
+  margin-top:5px;
+}
+.chart svg {
+  width:100%;
+  display:block;
+  max-height:385px;
+}
+.chart text {
+  font:13px -apple-system,"Microsoft YaHei",sans-serif;
+  fill:var(--muted);
+}
+.legend,.actions {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  font-size:14px;
+  color:var(--muted);
+}
+.legend i {
+  display:inline-block;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  margin-right:5px;
+}
+.actions {
+  margin:10px 0;
+}
+.scroll {
+  overflow:auto;
+}
+table {
+  border-collapse:collapse;
+  width:100%;
+  font-size:14px;
+}
+td,th {
+  padding:9px;
+  text-align:left;
+  border-bottom:1px solid var(--line);
+}
+th {
+  white-space:nowrap;
+  color:var(--muted);
+  font-weight:500;
+  background:var(--bg);
+}
+th button {
+  border:0;
+  padding:0;
+  background:transparent;
+  color:inherit;
+}
+.chip {
+  display:inline-block;
+  color:var(--primary);
+  background:var(--track);
+  border-radius:5px;
+  padding:2px 7px;
+  font-size:13px;
+}
+.risk {
+  color:var(--warn);
+  background:var(--alert);
+}
+.danger {
+  color:#c54844;
+}
+.empty {
+  color:var(--muted);
+  padding:16px 0;
+}
+.panel p+p {
+  margin-top:8px;
+}
+details>summary {
+  margin:6px 0;
+}
+textarea {
+  width:100%;
+  min-height:75px;
+}
+.inline {
+  display:inline-flex;
+  gap:6px;
+  align-items:center;
+}
+.positive {
+  font-weight:600;
+  color:var(--primary);
+}
+:focus-visible {
+  outline:3px solid #789fe7;
+  outline-offset:2px;
+}
+@media(max-width:1050px) {
+  aside {
+    width:175px;
+  }
+  .page {
+    margin-left:175px;
+  }
+  .cards {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  .brand {
+    padding-left:0;
+  }
+  .grid {
+    grid-template-columns:1fr;
+  }
+}
+@media(max-width:720px) {
+  aside {
+    position:static;
+    width:auto;
+    padding:10px 14px;
+  }
+  .brand {
+    padding:0 0 4px;
+  }
+  .brand small,.sidefoot {
+    display:none;
+  }
+  nav {
+    display:flex;
+    overflow:auto;
+  }
+  nav a {
+    padding:6px 9px;
+    white-space:nowrap;
+    font-size:14px;
+  }
+  nav i {
+    display:none;
+  }
+  .page {
+    margin:0;
+  }
+  header {
+    gap:8px;
+  }
+  .workspace {
+    padding:12px;
+  }
+  .panel {
+    padding:12px;
+  }
+  .headline {
+    margin:16px 0;
+  }
+  .cards {
+    gap:8px;
+  }
+  .kpi {
+    padding:10px;
+  }
+  .notice a {
+    float:none;
+    margin-left:6px;
+  }
+}

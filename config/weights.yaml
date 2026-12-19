@@ -1,0 +1,50 @@
+# 贡献分口径与权重（可在网站上切换到"原始值"查看，不隐藏计算过程）
+#
+# 设计原则
+# 1. 分数只用于"横向扫一眼"，任何对外汇报都应下钻到原始值（PR 列表、提交列表）。
+# 2. 所有指标先做封顶（cap）再做归一化，抑制刷量（流水线提交、巨型 diff）。
+# 3. 归一化用 p90 截断 + 组内 min-max 到 0-100，避免个位数与百位数直接相除。
+# 4. 权重可按季度调整，改完重跑 pipeline 即可，历史分数会随之重算（dataset 里保留 raw）。
+
+normalization:
+  method: p90_minmax       # p90_minmax | zscore | none
+  p90_percentile: 0.90
+  cohort: team             # team | group  —— 组内对比用 group
+
+caps:
+  commits_per_day: 20      # 单日超过 20 个提交按 20 计（防"拆提交"）
+  loc_per_week: 5000       # 单周净增行数封顶
+  loc_transform: log1p     # 行数先 log1p 再封顶，避免 1 万行碾压 1 千行
+  prs_per_day: 8
+
+# 复合贡献分：Σ weight_i * normalized_i，归一化后各项 0-100
+score:
+  name: "贡献分 v1"
+  components:
+    # —— 产出 ——
+    merged_pr:      { weight: 0.22, label: "合并PR数" }
+    pr_loc:         { weight: 0.10, label: "PR代码量(封顶)" }
+    commits:        { weight: 0.13, label: "提交数(封顶)" }
+    module_breadth: { weight: 0.05, label: "覆盖模块数" }
+    tests_docs:     { weight: 0.10, label: "测试/文档" }
+    # —— 协作 ——
+    reviewed_pr:    { weight: 0.20, label: "评审PR数" }
+    review_comments: { weight: 0.10, label: "评审意见数" }
+    # —— 持续投入 ——
+    active_weeks:   { weight: 0.10, label: "活跃周占比" }
+
+# 投入趋势（engagement）只看行为频率，不评优劣
+engagement:
+  metrics:
+    - active_days
+    - commits
+    - pr_opened
+    - reviews
+  rolling_window_weeks: 4       # 趋势线用 4 周移动平均
+  stall_weeks: 3                # 连续 3 周无任何活动 -> "投入中断"提醒
+  ramp_up_days: 21              # 新人 21 天内不计入中断提醒
+
+# 数据质量阈值：低于阈值在页面顶部打"数据质量"横幅
+data_quality:
+  min_identity_coverage: 0.75    # 团队提交中已归并到人头上的比例
+  max_stale_hours: 30            # dataset 生成时间超过 30 小时提示刷新

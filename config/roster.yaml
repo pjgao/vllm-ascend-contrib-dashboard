@@ -1,0 +1,198 @@
+# vllm-ascend 团队贡献看板 · 人员名单与身份映射
+#
+# 说明
+# 1. 本文件是"人"的权威来源（Single Source of Truth）。网站只认这里的 github 账号；
+#    工号仅内部展示，可在 web 端配置中脱敏。
+# 2. aliases 用于把 git commit 里的 author name / email 归并到同一个人。
+#    匹配规则由 pipeline/identity.py 实现：大小写不敏感的子串/正则匹配，
+#    detail 里给出命中依据，低置信度会进 "identity_suggestions.json" 待人工确认。
+# 3. groups 留空表示"由代码区域自动推断"（inferred）；填了就是人工指定（override），且**可以填多个**，
+#    例如 groups: [engineering, pooling]。一个人可以同时属于多个组，组视图里会在每个组各计一次。
+#    可选值：quantization | pooling | spec_decode | qwen_perf | engineering | public
+#    没填的人按代码区域自动推断；推断不出业务方向时归入 public（公共），不再显示"未归属"。
+# 4. until: 可选，形如 "2026-09-01"，表示该日期（不含）之后不再属于本团队，
+#    采集与统计都会把之后的提交/PR 排除掉，之前的照常计入。
+
+meta:
+  source_roster: "团队负责人提供的名单（2026-11）"
+  note: "李天琛(00832868) 在原始名单中出现两次，已去重"
+  repo: "vllm-project/vllm-ascend"
+  # 本地仓库路径（可在命令行用 --repo 覆盖，或用环境变量 VLLM_ASCEND_REPO）
+  local_path: "/home/g00510989/projects/codex/vllm/vllm-ascend"
+  timezone: "Asia/Shanghai"
+
+groups:
+  quantization: 量化
+  pooling: 池化
+  spec_decode: 投机解码
+  qwen_perf: Qwen性能优化
+  engineering: 工程能力
+  public: 公共                    # 兜底：没有明确业务方向的人（原「未归属」）
+
+members:
+  - name: 高鹏举
+    empno: "00510989"
+    github: pjgao
+    aliases: ["gaopengju"]
+    group: null
+  - name: 汪垒
+    empno: "00985460"
+    github: LeiW777
+    aliases: ["leiw777", "wanglei727"]
+    group: null
+  - name: 王锟鹏
+    empno: "30022218"
+    github: kunpengW-code
+    aliases: ["wang kunpeng", "wangkunpeng"]
+    group: null
+  - name: 张欣冉
+    empno: "30085957"
+    github: Zyyy-xr
+    aliases: ["zhangxinran"]
+    group: null
+  - name: 皮昌萍
+    empno: "30075073"
+    github: pichangping
+    aliases: ["pichangping"]
+    groups: [quantization]        # 负责人指定：量化（PR 主体是 indexer/attention 的 mxfp4、C8、w4a8 量化适配）
+  - name: 赵素素
+    empno: "30073777"
+    github: zss-hp
+    aliases: ["zhaosusu"]
+    group: null
+  - name: 王瑞庆
+    empno: "30074604"
+    github: AJF-cmd
+    aliases: ["wangruiqing"]
+    group: null
+  - name: 曹议
+    empno: "00845552"
+    github: SlightwindSec
+    aliases: ["slightwindsec"]
+    group: null
+  - name: 段夫巧
+    empno: "00838720"
+    github: fems14
+    aliases: ["fems14", "duanfuqiao"]
+    group: null
+  - name: 房建伟
+    empno: "30058701"
+    github: DreamerLeader
+    aliases: ["dreamerleader", "fangjianwei"]
+    group: null
+  - name: 房有春
+    empno: "50049642"
+    github: InSec
+    aliases: ["insec", "fangyouchun"]
+    group: null
+  - name: 谭跃跃
+    empno: "00612968"
+    github: tyy0829
+    aliases: ["tyy0829", "tanyueyue"]
+    group: null
+  - name: 唐晨洋
+    empno: "50065065"
+    github: tangtang1152
+    aliases: ["tangtang1152", "tangchenyang"]
+    group: null
+  - name: 姜丽
+    empno: "30080978"
+    github: jiangli221
+    aliases: ["jiangli"]
+    group: null
+  - name: 滕函
+    empno: "50059258"
+    github: Cooofish
+    aliases: ["cooofish", "tenghan"]
+    group: null
+  - name: 余登高
+    empno: "00884608"
+    github: xigorithm
+    aliases: ["xigorithm", "yudenggao"]
+    group: null
+  - name: 顾辛
+    empno: "g60049161"
+    github: guxin108
+    aliases: ["guxin108", "guxin"]
+    groups: [engineering]          # 负责人指定：工程能力组
+  - name: 张驰
+    empno: "00474937"
+    github: zhangc10
+    aliases: ["zhangc10", "kyle-zhangchi", "zhangchi"]
+    group: null
+  - name: 冯卫星
+    empno: "wx621832"
+    github: weixinAc
+    aliases: ["weixinac", "fengweixing"]
+    group: null
+  - name: 王浩
+    empno: "30071561"
+    github: Vectorwh
+    aliases: ["vectorwh", "wanghao"]
+    group: null
+  - name: 徐茂军
+    empno: "00870097"
+    github: maojunx99
+    aliases: ["maojunx99", "xumaojun"]
+    group: null
+  - name: 赵明宇
+    empno: "30075380"
+    github: zhaomingyu13
+    aliases: ["zhaomingyu13"]
+    group: null
+  - name: 陈曦
+    empno: "00828298"
+    github: chenxi-hh
+    aliases: ["chenxi-hh"]
+    group: null
+  - name: 周祎璠
+    empno: "00947127"
+    github: yeatschou0-ui
+    aliases: ["yeatschou0-ui"]
+    group: null
+  - name: 王舒遥
+    empno: "00807672"
+    github: sywang24
+    aliases: ["sywang24", "wangshuyao"]
+    group: null
+  - name: 李帅
+    empno: "00949395"
+    github: Wind-177
+    aliases: ["wind-177", "lishuailsh"]
+    group: null
+  - name: 刘东强
+    empno: "00887711"
+    github: 10onrats
+    aliases: ["10onrats", "liudongqiang"]
+    group: null
+  - name: 李天琛
+    empno: "00832868"
+    github: SkychenLee
+    aliases: ["skychenlee", "tianchen li"]
+    group: null
+  - name: 廖清青
+    empno: "30066956"
+    github: Tame21
+    aliases: ["tame21", "liao qingqing"]
+    group: null
+  - name: 吕然
+    empno: "30041859"
+    github: lyur01
+    aliases: ["lyur01", "lvran", "lyuran"]
+    group: null
+  - name: 李晓雯
+    empno: "00980930"
+    github: sunny-rain-63
+    aliases: ["sunny-rain-63", "lixiaowen"]
+    group: null
+  - name: 李国荣
+    empno: "30072560"
+    github: windshado
+    aliases: ["windshado", "liguorong"]
+    group: null
+  - name: 王盈聪
+    empno: "00504335"
+    github: drslark
+    aliases: ["drslark"]
+    groups: []
+    until: "2026-09-01"          # 该日期起不在团队：只统计之前的贡献

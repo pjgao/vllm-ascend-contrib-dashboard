@@ -1,0 +1,102 @@
+# 代码区域 / 团队中心组 的映射规则
+#
+# 设计要点
+# - 用"路径片段"而不是简单子串，避免 tests/e2e/... 之类的路径误分。
+# - 规则按 priority 从小到大顺序命中，第一个命中即为该文件的区域。
+# - 一个 commit 的区域 = 其改动文件区域的众数（同票时按 priority 取先者）。
+# - 人的组 = 其窗口期内提交所属区域的加权众数；置信度 = 该区域占比。
+
+areas:
+  quantization:
+    label: 量化
+    group: quantization
+    priority: 10
+    path_patterns:
+      - "/quantization/"
+      - "quantization/"
+      - "quant_type"
+      - "quant_parser"
+      - "method_adapters"
+      - "w8a8"
+      - "w4a8"
+      - "w4a4"
+      - "mxfp"
+      - "msmodelslim"
+      - "ms\\b.*quant"
+      - "quant_model"
+      - "nz\\.py"
+      - "/nz/"
+  spec_decode:
+    label: 投机解码
+    group: spec_decode
+    priority: 20
+    path_patterns:
+      - "/spec_decode/"
+      - "spec_decode"
+      - "eagle"
+      - "\\bmtp\\b"
+      - "dspark"
+      - "dflash"
+      - "medusa"
+      - "suffix_decod"
+  pooling:
+    label: 池化
+    group: pooling
+    priority: 30
+    path_patterns:
+      - "/pooling/"
+      - "pooling"
+      - "kv_pool"
+      - "kpool"
+      - "kv_offload"
+      - "kv_transfer"
+      - "kvpp"
+      - "kv_cache_pool"
+      - "prefix_cach"
+      - "pool_worker"
+      - "pull_kv"
+      - "p2p_kv"
+  qwen_perf:
+    label: Qwen性能优化
+    group: qwen_perf
+    priority: 40
+    path_patterns:
+      - "qwen"
+      - "/attention/"
+      - "attention_"
+      - "/ops/"
+      - "triton"
+      - "flashmla"
+      - "flash_attn"
+      - "/benchmarks/"
+      - "benchmark"
+      - "\\bperf\\b"
+      - "profiling"
+      - "torch_npu"
+  other:
+    label: 其他/公共
+    group: null
+    priority: 90
+    path_patterns: []
+    # 兜底区域：基础设施、CI、文档、依赖升级等，不计入任何业务组
+
+# 统计时排除的路径（不影响投入趋势，只是不计入"产出"类指标）
+exclude_paths:
+  - "^\\.github/"
+  - "^docs/"
+  - "^docs/zh/"
+  - "CHANGELOG"
+  - "^requirements"
+  - "^Dockerfile"
+  - "^\\.gitignore$"
+  - "^tests/e2e/models/configs/"
+
+# 测试与文档路径（单独维度：测试/文档贡献）
+test_path_patterns:
+  - "^tests/"
+  - "/test_"
+  - "_test\\.py$"
+  - "^benchmarks/"
+doc_path_patterns:
+  - "^docs/"
+  - "\\.md$"
